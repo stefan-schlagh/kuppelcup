@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.5.1",
-    "@sentry/react": "^10.69.0",
+    "@sentry/react": "^11.28.0",
     "firebase": "^13.5.1",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.26.0",
@@ -29,16 +29,16 @@
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/test": "^1.62.1",
-    "@types/node": "^24.13.2",
+    "@types/node": "^26.6.12",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "oxlint": "^1.69.0",
-    "typescript": "~6.0.2",
+    "typescript": "^7.0.2",
     "vite": "^8.1.0",
-    "vitest": "^4.1.10"
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "@firebase/util@1.15.2": true,
