@@ -134,10 +134,10 @@ function loadSvgAsPng(src: string, width: number = 300, height: number = 300): P
         }
 
         const img = new Image();
-        const svgBlob = new Blob([svgText], { type: "image/svg+xml;charset=utf-8" });
-        const url = (typeof URL !== "undefined" && URL.createObjectURL) 
-          ? URL.createObjectURL(svgBlob) 
-          : `data:image/svg+xml;utf8,${encodeURI(svgText)}`;
+        // jsdom exposes URL.createObjectURL but its implementation does not
+        // accept Node's Blob, and can fail before the image load handler runs.
+        // SVGs here are small, so a data URL works in both browsers and tests.
+        const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgText)}`;
 
         img.onload = () => {
           const canvas = document.createElement("canvas");
@@ -146,9 +146,6 @@ function loadSvgAsPng(src: string, width: number = 300, height: number = 300): P
           const context = canvas.getContext("2d");
           if (context) {
             context.drawImage(img, 0, 0, width, height);
-            if (typeof URL !== "undefined" && URL.revokeObjectURL && url.startsWith("blob:")) {
-              URL.revokeObjectURL(url);
-            }
             resolve(canvas.toDataURL("image/png"));
           } else {
             reject(new Error("Canvas context failed"));
